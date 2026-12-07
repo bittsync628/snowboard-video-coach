@@ -133,8 +133,14 @@ def render_markdown(cfg: dict[str, Any], frames_dir: Path | None) -> str:
         if frame_path:
             lines.append(f"- **关键帧参考**：`{frame_path.name}`")
         lines.append(f"- **力学诊断**：{ann.get('diagnosis', '')}")
+        if ann.get("fix"):
+            lines.append(f"- **改进方案**：{ann.get('fix')}")
+        if ann.get("drill"):
+            lines.append(f"- **如何做练习**：{ann.get('drill')}")
+        if ann.get("acceptance"):
+            lines.append(f"- **验收标准**：{ann.get('acceptance')}")
         if ann.get("cue"):
-            lines.append(f"- **动作口令**：{ann.get('cue')}")
+            lines.append(f"- **体感口令**：{ann.get('cue')}")
         lines.append("")
 
     if outro.get("items"):
@@ -242,8 +248,11 @@ def render_html(cfg: dict[str, Any], frames_dir: Path | None) -> str:
             f"<span class='tc'>@ {esc(ts)}</span>"
             f"</div>"
             f"<h3>{idx}. {esc(str(ann.get('title', '')))}</h3>"
-            f"<p class='diag'>{esc(str(ann.get('diagnosis', '')))}</p>"
-            f"{cue_html}</div>{thumb_html}</article>"
+            f"<p class='diag'><strong>力学诊断：</strong>{esc(str(ann.get('diagnosis', '')))}</p>"
+            + (f"<p class='diag' style='color:#7dd3fc;'><strong>改进方案：</strong>{esc(str(ann.get('fix', '')))}</p>" if ann.get("fix") else "")
+            + (f"<p class='diag' style='color:#e2e8f0;'><strong>如何做练习：</strong>{esc(str(ann.get('drill', '')))}</p>" if ann.get("drill") else "")
+            + (f"<p class='diag' style='color:#86efac;'><strong>验收标准：</strong>{esc(str(ann.get('acceptance', '')))}</p>" if ann.get("acceptance") else "")
+            + f"{cue_html}</div>{thumb_html}</article>"
         )
 
     outro_cards = []
