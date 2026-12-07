@@ -124,3 +124,17 @@ Reference for Stage 2 and Stage 3 of `snowboard-video-coach`.
   ankles and knees flexed more than hips, hips stacked over the toe edge.
 - **Neutral Spine != Vertical Back:** Keep the spine neutral and aligned; avoid
   forcing the back strictly vertical, which pushes COM behind the heels.
+
+---
+
+## 6. Strict Stage-Gating Rule (定级合理性与防跨级教学)
+
+Before selecting any technical explanation or drill, lock the analysis baseline
+to the rider's **demonstrated stage in the video** (never to their aspirational
+goal):
+
+| Demonstrated Baseline | Allowed Technical Scope & Drills | Strictly Forbidden (Too Advanced) |
+| --- | --- | --- |
+| **Stage 1 (Below Stage 2)** | Neutral Stance, 50/50 balance, basic lower-body rotation, 3-step edge change (old edge -> flat -> new edge), round C-turns, speed control via turn shape/size/slope, Half-Turn Garlands / Novice Turns | Mid-weighting retraction, Arc-to-Arc continuity, Board Loading & Deflection, torsional pedalling, Downhill-Edge Traverse, steep short-turn retraction |
+| **Stage 2 (Intermediate)** | Consolidating the 3 Foundational Pillars, earlier edge engagement near the fall line, inclination + angulation ("level shoulders"), Up/Down un-weighting, intro green-run carving, passive bump absorption | Steep black Mid-weighting retraction, high-G board rebound/deflection drills (until all 3 Foundational Pillars hold consistently on blue runs) |
+| **Stage 2->3 / Stage 3** | Unlocked **only** when all 3 Foundational Pillars are consistently solid: 4 Advanced Pillars, `Balance -> Edge -> Flex -> Pivot`, above-fall-line edge grip, Mid-weighting, torsional pedalling, steep/bump/ice/powder refinement | — |
