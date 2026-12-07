@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+frames/
+grid_frames/
+*.mp4
+analysis_report.html
+analysis_report.md
