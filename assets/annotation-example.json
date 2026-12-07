@@ -1,0 +1,113 @@
+{
+  "title": "Stage 2 -> Stage 3 陡坡小弯逐帧技术拆解",
+  "report": {
+    "date": "2026-12-06",
+    "level_verdict": "Stage 2 后期 -> Stage 3 过渡（进阶全山向高阶动态演进）",
+    "goal": "提升陡坡小弯节奏稳定性，解决后刃转前刃卡顿与板子跑出重心",
+    "equipment": "中硬 Camber 全山板 152，Goofy +15/-12，中等硬度雪鞋与固定器",
+    "terrain": "黑道压雪硬雪（约 25°-28°）",
+    "video_file": "breakdown.mp4",
+    "coach_summary": "你在前刃弯中的脊柱中立与上半身稳定非常扎实！为了在陡坡小弯里保持连贯节奏，我们下一趟只专注练一件事：在后刃结束前提前放松前脚踝并让骨盆斜向前脚尖移动，让雪板稳稳留在重心下方换刃。",
+    "competencies": [
+      { "name": "Centred & Mobile Stance（居中可移动站姿）", "status": "蓝道稳定 / 黑道波动", "note": "前刃能维持 50/50 居中，但黑道后刃末段容易后坐。" },
+      { "name": "Lower-Body Steering（下肢主导转向）", "status": "良好", "note": "下肢主导明显，上半身未见习惯性甩肩。" },
+      { "name": "Balance Over Working Edge（工作刃平衡）", "status": "进阶中", "note": "前刃反弓清晰，后刃释放时机偏晚。" },
+      { "name": "Advanced: Arc Continuity & Retraction", "status": "当前瓶颈", "note": "陡坡小弯收腿与前脚踝释放同步度还需精炼。" }
+    ],
+    "quick_check": [
+      { "factor": "Equipment（装备）", "finding": "Camber 板型与 +15/-12 角度适合陡坡小弯；建议确认前倾角（Forward Lean）未调过大以免锁死脚踝。" },
+      { "factor": "Environment（场地）", "finding": "黑道硬雪放大了晚释放的容错成本，降阶练习先退回中缓蓝道。" }
+    ]
+  },
+  "annotations": [
+    {
+      "timestamp": 2.4,
+      "duration": 3.0,
+      "priority": "progress",
+      "badge": "进步 / 达标",
+      "zoom": 1.32,
+      "anchor": [540, 820],
+      "card_position": "auto",
+      "title": "前刃脊柱中立，上半身稳定",
+      "diagnosis": "弯中阶段躯干与雪板保持良好对位，未出现多余甩肩，立刃角度由脚踝与膝盖逐级建立。",
+      "cue": "保持胸口平稳，继续用下肢主导转向",
+      "vectors": [
+        {
+          "type": "line",
+          "points": [[540, 680], [535, 860]],
+          "color": "green",
+          "width": 4,
+          "label": "脊柱中立线"
+        }
+      ]
+    },
+    {
+      "timestamp": 5.8,
+      "duration": 3.2,
+      "priority": "p0",
+      "badge": "P0 核心瓶颈",
+      "zoom": 1.4,
+      "anchor": [560, 910],
+      "card_position": "auto",
+      "title": "后刃转前刃换刃滞后，板子跑出重心",
+      "diagnosis": "弯末前脚踝未提前放松释放后刃，导致雪板先于骨盆滑入滚落线，被迫后坐追板。",
+      "cue": "松前脚踝，骨盆斜向前脚尖，腿在身下收放",
+      "vectors": [
+        {
+          "type": "polyline",
+          "points": [[520, 740], [590, 890], [545, 1040]],
+          "color": "red",
+          "width": 4,
+          "label": "髋部后坐折角"
+        },
+        {
+          "type": "arrow",
+          "points": [[580, 890], [500, 930]],
+          "color": "cyan",
+          "width": 4,
+          "label": "目标重心投影"
+        }
+      ]
+    },
+    {
+      "timestamp": 8.9,
+      "duration": 2.9,
+      "priority": "p1",
+      "badge": "P1 连带问题",
+      "zoom": 1.3,
+      "anchor": [530, 690],
+      "card_position": "auto",
+      "title": "入弯视线偏低（暂不优先处理）",
+      "diagnosis": "因换刃滞后引发紧张，视线低头盯板头；待 P0 换刃节奏稳定后再抬头看前两个弯。",
+      "cue": "先解决 P0，再把视线抬向雪道下方",
+      "vectors": [
+        {
+          "type": "dashed_line",
+          "points": [[530, 690], [490, 1020]],
+          "color": "yellow",
+          "width": 3,
+          "label": "低头视线"
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "duration": 3.8,
+    "title": "下一趟上雪聚焦清单",
+    "subtitle": "一次只解决 P0 主问题，按降阶顺序建立正确体感",
+    "items": [
+      {
+        "title": "Step 1 降阶感知：中缓蓝道窄走廊推坡 -> 单弯换刃",
+        "detail": "口令：松前脚踝，骨盆斜向前脚尖。自检：后刃释放平顺无卡顿。"
+      },
+      {
+        "title": "Step 2 巩固进阶：大弯渐收小弯节奏练习",
+        "detail": "口令：上半身走直线，提前收腿过重心。自检：每次换刃雪板都在髋正下方。"
+      },
+      {
+        "title": "Step 3 回归陡坡：黑道 6 连小弯节奏验证",
+        "detail": "口令：提前换刃不跟板子赛跑。自检：连续 6 个弯速度恒定不失控。"
+      }
+    ]
+  }
+}
