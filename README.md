@@ -2,6 +2,10 @@
 
 ![Version](https://img.shields.io/badge/version-1.1.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Agents](https://img.shields.io/badge/agents-Workbuddy%20%7C%20Codex%20%7C%20Claude%20Code-purple)
 
+**语言 / Language:** [中文](#中文) | [English](#english)
+
+## 中文
+
 上传一段单板滑行视频，辅助完成逐帧生物力学诊断、1–3 阶段定级、三步降阶训练处方，并输出**逐帧标注拆解视频 + 图文分析报告**。
 
 ## 详细介绍
@@ -97,3 +101,48 @@ python3 scripts/render_analysis_report.py \
 ## 免责声明
 
 本 Skill 为开源单板滑雪生物力学分析与自我训练辅助工具，不隶属于任何官方滑雪教练认证机构，也不构成官方考级评定。分析受画面质量、视角和模型判断能力限制，请遵守雪场安全规范，在自身可控坡度内练习；必要时请教合格教练。
+
+---
+
+## English
+
+Upload a snowboarding video for assisted frame-by-frame movement analysis, a Stage 1–3 assessment, a three-step training plan, an annotated breakdown video, and an illustrated report.
+
+### Overview
+
+Snowboard Video Coach guides an AI agent through video quality checks, keyframe observation, prioritizing one main issue, and progressive practice. It can generate an annotated video for review and an HTML/Markdown report for reference.
+
+### Key features
+
+- **Intake and video quality:** Gather the rider’s goals, equipment, slope and snow conditions. Flag footage unsuitable for analysis, including heavily distorted or distant footage, and suggest how to reshoot it.
+- **100-pixel coordinate grid:** Overlay keyframes with a grid to help identify the helmet, spine, hips, knees, arms and board edge. Accuracy depends on the footage and the person or model selecting the points; check keyframes before rendering.
+- **Board-first, bottom-up analysis:** Observe visible tracks, spray and joint movements through initiation, execution and completion. Distinguish the rider’s baseline level from performance on the current slope, using Stage 1 (beginner), Stage 2 (intermediate) and Stage 3 (advanced) as reference levels.
+- **One priority and progressive practice:** Screen equipment, terrain and riding strategy, then focus on one primary P0 issue. Build a Regress → Build → Apply practice sequence with cues and self-checks.
+- **Level-appropriate coaching:** Establish the baseline from the footage. When the rider is clearly below Stage 2, use Stage 1 concepts and drills rather than advanced material.
+- **Smart video trimming:** Select windows around annotated timestamps, with a target of approximately 20 seconds by default. Set `clip_windows` in the configuration for manual selection or use `--full-video` to disable automatic trimming. Many annotations or long manual windows may result in a longer video.
+- **Actionable feedback:** The workflow asks for a `fix`, `drill` and `acceptance` criterion for each P0/P1 fault. The renderers display provided fields but do not reject missing ones.
+- **Two deliverables:** An annotated MP4 with keyframe freezes, zoom, visual overlays and optional audio, plus a standalone HTML and Markdown report. The HTML can be printed to PDF from a browser.
+
+### Who it is for
+
+Snowboarders reviewing their riding and progressing from linked turns to carving, steeper terrain or varied conditions; coaches, instructors and creators preparing annotated reviews for students or friends.
+
+### Example prompts
+
+- “Analyze this black-run short-turn video frame by frame, assess my current stage, and generate an annotated video and illustrated report.”
+- “I ride a 152 cm medium-stiff camber board, goofy stance, +15/-12. I want to carve on blue runs. What is my main issue in this follow-cam video? Give me a progressive practice plan.”
+
+### Installation and use
+
+For complete video rendering, install Python 3.9+, `ffmpeg` (including `ffprobe`) and the Python libraries below. The standalone HTML/Markdown report script does not require third-party Python libraries; frame extraction and video rendering have their own dependencies.
+
+```bash
+pip install opencv-python pillow numpy
+npx skills add bittsync628/snowboard-video-coach --skill snowboard-video-coach
+```
+
+Alternatively, copy the `snowboard-video-coach/` folder into your agent’s skills directory. See the directory tree and command examples in the Chinese section above: they show how to extract keyframes, add a grid, render an annotated MP4 and generate the HTML/Markdown report.
+
+### Disclaimer
+
+This open-source tool supports snowboarding analysis and self-directed practice. It is not affiliated with any official instructor certification body and is not an official assessment. Results depend on footage, camera angle and model judgment. Follow resort safety rules, practise on terrain within your ability and consult a qualified instructor when needed.
