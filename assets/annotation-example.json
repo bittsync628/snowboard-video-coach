@@ -9,14 +9,36 @@
     "video_file": "breakdown.mp4",
     "coach_summary": "你在前刃弯中的脊柱中立与上半身稳定非常扎实！为了在陡坡小弯里保持连贯节奏，我们下一趟只专注练一件事：在后刃结束前提前放松前脚踝并让骨盆斜向前脚尖移动，让雪板稳稳留在重心下方换刃。",
     "competencies": [
-      { "name": "Centred & Mobile Stance（居中可移动站姿）", "status": "蓝道稳定 / 黑道波动", "note": "前刃能维持 50/50 居中，但黑道后刃末段容易后坐。" },
-      { "name": "Lower-Body Steering（下肢主导转向）", "status": "良好", "note": "下肢主导明显，上半身未见习惯性甩肩。" },
-      { "name": "Balance Over Working Edge（工作刃平衡）", "status": "进阶中", "note": "前刃反弓清晰，后刃释放时机偏晚。" },
-      { "name": "Advanced: Arc Continuity & Retraction", "status": "当前瓶颈", "note": "陡坡小弯收腿与前脚踝释放同步度还需精炼。" }
+      {
+        "name": "Centred & Mobile Stance（居中可移动站姿）",
+        "status": "蓝道稳定 / 黑道波动",
+        "note": "前刃能维持 50/50 居中，但黑道后刃末段容易后坐。"
+      },
+      {
+        "name": "Lower-Body Steering（下肢主导转向）",
+        "status": "良好",
+        "note": "下肢主导明显，上半身未见习惯性甩肩。"
+      },
+      {
+        "name": "Balance Over Working Edge（工作刃平衡）",
+        "status": "进阶中",
+        "note": "前刃反弓清晰，后刃释放时机偏晚。"
+      },
+      {
+        "name": "Advanced: Arc Continuity & Retraction",
+        "status": "当前瓶颈",
+        "note": "陡坡小弯收腿与前脚踝释放同步度还需精炼。"
+      }
     ],
     "quick_check": [
-      { "factor": "Equipment（装备）", "finding": "Camber 板型与 +15/-12 角度适合陡坡小弯；建议确认前倾角（Forward Lean）未调过大以免锁死脚踝。" },
-      { "factor": "Environment（场地）", "finding": "黑道硬雪放大了晚释放的容错成本，降阶练习先退回中缓蓝道。" }
+      {
+        "factor": "Equipment（装备）",
+        "finding": "Camber 板型与 +15/-12 角度适合陡坡小弯；建议确认前倾角（Forward Lean）未调过大以免锁死脚踝。"
+      },
+      {
+        "factor": "Environment（场地）",
+        "finding": "黑道硬雪放大了晚释放的容错成本，降阶练习先退回中缓蓝道。"
+      }
     ]
   },
   "annotations": [
@@ -26,7 +48,10 @@
       "priority": "progress",
       "badge": "进步 / 达标",
       "zoom": 1.32,
-      "anchor": [540, 820],
+      "anchor": [
+        540,
+        820
+      ],
       "card_position": "auto",
       "title": "前刃脊柱中立，上半身稳定",
       "diagnosis": "弯中阶段躯干与雪板保持良好对位，未出现多余甩肩，立刃角度由脚踝与膝盖逐级建立。",
@@ -34,12 +59,22 @@
       "vectors": [
         {
           "type": "line",
-          "points": [[540, 680], [535, 860]],
+          "points": [
+            [
+              540,
+              680
+            ],
+            [
+              535,
+              860
+            ]
+          ],
           "color": "green",
           "width": 4,
           "label": "脊柱中立线"
         }
-      ]
+      ],
+      "acceptance": "前刃弯中脊柱保持中立线、双肩平行雪板，继续巩固即可。"
     },
     {
       "timestamp": 5.8,
@@ -47,7 +82,10 @@
       "priority": "p0",
       "badge": "P0 核心瓶颈",
       "zoom": 1.4,
-      "anchor": [560, 910],
+      "anchor": [
+        560,
+        910
+      ],
       "card_position": "auto",
       "title": "后刃转前刃换刃滞后，板子跑出重心",
       "diagnosis": "弯末前脚踝未提前放松释放后刃，导致雪板先于骨盆滑入滚落线，被迫后坐追板。",
@@ -55,19 +93,44 @@
       "vectors": [
         {
           "type": "polyline",
-          "points": [[520, 740], [590, 890], [545, 1040]],
+          "points": [
+            [
+              520,
+              740
+            ],
+            [
+              590,
+              890
+            ],
+            [
+              545,
+              1040
+            ]
+          ],
           "color": "red",
           "width": 4,
           "label": "髋部后坐折角"
         },
         {
           "type": "arrow",
-          "points": [[580, 890], [500, 930]],
+          "points": [
+            [
+              580,
+              890
+            ],
+            [
+              500,
+              930
+            ]
+          ],
           "color": "cyan",
           "width": 4,
           "label": "目标重心投影"
         }
-      ]
+      ],
+      "fix": "在后刃弯末提前放松前脚踝释放刃角，同时骨盆斜向前脚尖移动过板面，避免雪板抢跑。",
+      "drill": "降阶练蓝道窄走廊推坡 -> 单弯换刃，稳定后再做大弯渐收小弯的节奏练习。",
+      "acceptance": "连续 6 个陡坡小弯换刃无卡顿，雪板全程留在髋正下方，第 3–6 弯速度恒定不失控。"
     },
     {
       "timestamp": 8.9,
@@ -75,7 +138,10 @@
       "priority": "p1",
       "badge": "P1 连带问题",
       "zoom": 1.3,
-      "anchor": [530, 690],
+      "anchor": [
+        530,
+        690
+      ],
       "card_position": "auto",
       "title": "入弯视线偏低（暂不优先处理）",
       "diagnosis": "因换刃滞后引发紧张，视线低头盯板头；待 P0 换刃节奏稳定后再抬头看前两个弯。",
@@ -83,12 +149,24 @@
       "vectors": [
         {
           "type": "dashed_line",
-          "points": [[530, 690], [490, 1020]],
+          "points": [
+            [
+              530,
+              690
+            ],
+            [
+              490,
+              1020
+            ]
+          ],
           "color": "yellow",
           "width": 3,
           "label": "低头视线"
         }
-      ]
+      ],
+      "fix": "待 P0 换刃节奏稳定后，将视线提前抬向雪道下方 2 个弯的位置（看通道不盯板头）。",
+      "drill": "蓝道连弯中强制盯着前方 10 米雪道标记物，每换一次刃立刻锁定下一个目标点。",
+      "acceptance": "视频回放中头盔正面朝向雪道下方，下巴保持微抬，无低头看雪板动作。"
     }
   ],
   "outro": {
@@ -109,5 +187,6 @@
         "detail": "口令：提前换刃不跟板子赛跑。自检：连续 6 个弯速度恒定不失控。"
       }
     ]
-  }
+  },
+  "max_output_duration_sec": 20.0
 }
