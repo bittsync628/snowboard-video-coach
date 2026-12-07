@@ -1,6 +1,6 @@
 # 单板滑雪逐帧技术教练 · Snowboard Video Coach
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Agents](https://img.shields.io/badge/agents-Workbuddy%20%7C%20Codex%20%7C%20Claude%20Code-purple)
+![Version](https://img.shields.io/badge/version-1.1.0-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Agents](https://img.shields.io/badge/agents-Workbuddy%20%7C%20Codex%20%7C%20Claude%20Code-purple)
 
 上传一段单板滑行视频，辅助完成逐帧生物力学诊断、1–3 阶段定级、三步降阶训练处方，并输出**逐帧标注拆解视频 + 图文分析报告**。
 
@@ -14,6 +14,9 @@
 - **100px 坐标网格辅助取点**：在关键帧叠加像素坐标网格，辅助读取头盔、脊柱、髋部、膝盖、手臂与板刃位置。标注精度取决于画面质量和人工或模型取点，需核对关键帧。
 - **雪板优先、自下而上的逐帧拆解**：按入弯（Initiation）→ 控制（Execution）→ 结束（Completion）记录可见的雪痕、喷雪位置与关节联动；参考 Stage 1（初学入门）、Stage 2（进阶全山）、Stage 3（高阶动态）区分基准水平与当前坡度表现。
 - **聚焦一个核心问题**：先排查装备、场地与滑行策略，再聚焦一个 P0 核心问题；针对它输出 `降阶感知（Regress）→ 巩固进阶（Build）→ 回归目标坡度（Apply）` 三步练习，每步附体感口令与自检标准。
+- **依据实际水平选择练习**：先根据视频确认基准水平；明显未达到 Stage 2 时，使用 Stage 1 相关概念与练习，避免套用高阶理论。
+- **智能裁剪视频**：默认围绕标注时间戳选取精彩片段，目标将成片控制在 20 秒左右；可在配置中通过 `clip_windows` 手动指定片段，或使用 `--full-video` 关闭自动裁剪。标注较多或手动片段较长时，成片可能超过目标时长。
+- **改进建议更具体**：工作流要求每条 P0/P1 错误补充改进方案（`fix`）、练习方法（`drill`）与验收标准（`acceptance`），用于视频卡片和报告。渲染脚本会展示已提供的字段，但不会拦截缺失字段。
 - **双成果同步交付**：
   - **逐帧技术拆解视频（MP4）**：支持 HLG / BT.2020 HDR 转 BT.709、顶部 HUD 时间轴与彩色锚点、关键帧定格拉近、聚光、标靶、矢量线、分析卡和结尾练习清单；支持处理原声、合成提示音及混入 BGM。
   - **图文分析报告（HTML + Markdown）**：与视频共用结构化数据，包含关键帧、能力画像与练习清单；HTML 可通过浏览器打印为 PDF。
@@ -77,6 +80,7 @@ python3 scripts/extract_keyframes.py riding.mp4 --out ./grid_frames --timestamps
 python3 scripts/render_analysis_video.py riding.mp4 \
   --config assets/annotation-example.json \
   --out ./breakdown.mp4 \
+  --max-duration 20 \
   --bgm bgm.mp3
 ```
 

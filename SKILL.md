@@ -1,6 +1,6 @@
 ---
 name: snowboard-video-coach
-version: 1.0.0
+version: 1.1.0
 display_name: 单板滑雪逐帧技术教练
 display_name_en: Snowboard Video Coach
 description_zh: 上传单板滑雪视频，自动完成视频防畸变质检、100px 坐标网格取点、雪板优先逐帧生物力学诊断、1-3 阶段定级与三步降阶练习处方，并同步输出“逐帧标注拆解视频 + 图文分析报告”。
@@ -50,6 +50,21 @@ frame-by-frame breakdown video directly on the original riding clip.
    always run `scripts/extract_keyframes.py --grid` and visually read exact
    `(x, y)` coordinates of helmet, spine, hips, knees, and arms from the 100px
    grid overlay.
+8. **No bare criticism: every fault needs Fix + Drill + Acceptance Criteria.**
+   Whenever you point out an error (P0 or P1) in chat, video cards, or the
+   analysis report, you MUST include: (a) concrete Fix (改进方案), (b) How to
+   Practice (如何做练习), and (c) measurable Acceptance Criteria (验收标准).
+9. **Trim long videos to <= 20s highlights.** Never export a full 1-minute raw
+   video when only 2-3 moments matter. For source clips > 20s, automatically
+   clip around the annotated key moments so final output stays <= 20s.
+10. **Lock coaching scope to the demonstrated stage (严禁跨级教学).** Always
+    anchor the analysis baseline to the rider's *actual demonstrated stage in
+    the video*, NOT their aspirational goal. If the riding is clearly below
+    Stage 2, strictly use Stage 1 concepts and drills - never pull in Stage 2->3
+    or Stage 3 terminology/drills (such as Mid-weighting retraction, Board
+    Loading & Deflection, Arc-to-Arc, torsional pedalling, or steep short-turn
+    drills). Only unlock Stage 3 concepts when all 3 Foundational Pillars are
+    consistently solid.
 
 ## Workflow
 
@@ -129,6 +144,21 @@ into **Stage 1 (Beginner / Novice)**, **Stage 2 (Intermediate)**, or **Stage 3
   4. Steering Versatility
 - Explicitly separate **baseline skill** from **terrain-specific execution**
   when they differ.
+- **Level-Gating Guardrail (定级锁死范围，先定基准再给处方):**
+  - **Below Stage 2 (Stage 1 / Stage 1->2 初期):** Lock diagnosis & drills
+    strictly to Stage 1 fundamentals (Neutral Stance, 50/50 balance, lower-body
+    initiation, 3-step edge change, round C-turns, Garlands/Novice Turns). Do
+    NOT use Stage 2->3 or Stage 3 concepts/drills.
+  - **Solid Stage 2:** Lock diagnosis & drills to consolidating the 3
+    Foundational Pillars, earlier edge grip near the fall line,
+    inclination+angulation blend, Up/Down un-weighting, and intro green-run
+    carving.
+  - **Stage 2->3 / Stage 3 (only if all 3 Foundational Pillars are consistently
+    solid on blue/black runs):** Unlock the 4 Advanced Pillars, Mid-weighting
+    retraction, torsional pedalling, and steep/off-piste refinement.
+  - If the rider's stated goal exceeds their video baseline, respectfully state
+    the baseline first and explain how fixing the current-level foundation is
+    the fastest bridge to their goal.
 
 ### Stage 4: Quick-Win Screening & Root-Cause Prioritization
 
@@ -175,16 +205,16 @@ Markdown) **and** the annotated breakdown video (never just the video alone):
    hips, knees, arms, or board edge. **Never estimate or invent coordinates.**
 3. **Write Single Unified Annotation & Report JSON:** Follow
    `assets/annotation-example.json`:
-   - `title`: Shared HUD & report title.
+   - `title`: Shared HUD & report title; `max_output_duration_sec`: target max video length (default `20.0`, auto-clips source videos > 20s around key moments).
    - `report`: Stage verdict, goal, equipment, terrain, coach summary, competency table, and 6-layer quick-check findings.
    - `annotations`: Keyframe stops (2.8-3.4s freeze, `zoom` 1.25-1.5, `priority`
      in `progress` / `p0` / `p1`, exact `anchor: [x, y]`, `vectors` supporting
      `line`, `polyline`, `dashed_line`, `arrow`, plus `title`, `diagnosis`, and
-     one-line `cue`).
+     one-line `cue`, plus mandatory `fix`, `drill`, and `acceptance` for every P0/P1 fault).
    - `outro`: 1-3 numbered next-run focus items matching Stage 5's progression plan.
 4. **Render Annotated Breakdown MP4:** Run `scripts/render_analysis_video.py`:
    ```bash
-   python3 scripts/render_analysis_video.py <video_path> --config ./annotations.json --out ./breakdown.mp4 [--bgm bgm.mp3]
+   python3 scripts/render_analysis_video.py <video_path> --config ./annotations.json --out ./breakdown.mp4 --max-duration 20 [--bgm bgm.mp3]
    ```
    Automatically tonemaps HLG/BT.2020 HDR to BT.709 SDR, draws the top
    short-video-safe HUD timeline with color-coded anchor dots, applies smooth
